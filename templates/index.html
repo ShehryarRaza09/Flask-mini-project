@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table>
+<tr>
+<th>Title</th>
+<th>Description</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+
+<td>{{ task.title }}</td>
+
+<td>{{ task.description }}</td>
+
+<td>
+{% if task.completed %}
+Completed
+{% else %}
+Pending
+{% endif %}
+</td>
+
+<td>
+<a href="/edit/{{task.id}}" class="edit">Edit</a>
+
+<a href="/delete/{{task.id}}" class="delete">Delete</a>
+
+<a href="/complete/{{task.id}}" class="complete">Complete</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

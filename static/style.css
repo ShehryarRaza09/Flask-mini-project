@@ -1,0 +1,53 @@
+body{
+font-family: Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:700px;
+margin:auto;
+background:white;
+padding:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+.btn{
+background:blue;
+color:white;
+padding:8px 12px;
+text-decoration:none;
+}
+
+.edit{
+color:orange;
+}
+
+.delete{
+color:red;
+}
+
+.complete{
+color:green;
+}
+
+form input, textarea{
+width:100%;
+padding:8px;
+margin:10px 0;
+}
+
+button{
+background:green;
+color:white;
+padding:10px;
+border:none;
+}

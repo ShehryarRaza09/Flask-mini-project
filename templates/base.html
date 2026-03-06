@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Flask Task Manager</h1>
+
+<a href="{{ url_for('add_task') }}" class="btn">Add Task</a>
+
+<hr>
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</body>
+</html>
