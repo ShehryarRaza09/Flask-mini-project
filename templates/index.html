@@ -2,6 +2,7 @@
 
 {% block content %}
 
+{% if tasks %}
 <table>
 <tr>
 <th>Title</th>
@@ -25,17 +26,25 @@ Pending
 {% endif %}
 </td>
 
-<td>
-<a href="/edit/{{task.id}}" class="edit">Edit</a>
+<td class="actions">
+<a href="{{ url_for('edit_task', id=task.id) }}" class="edit">Edit</a>
 
-<a href="/delete/{{task.id}}" class="delete">Delete</a>
+<form method="POST" action="{{ url_for('complete_task', id=task.id) }}" class="inline">
+<button type="submit" class="link complete">{% if task.completed %}Undo{% else %}Complete{% endif %}</button>
+</form>
 
-<a href="/complete/{{task.id}}" class="complete">Complete</a>
+<form method="POST" action="{{ url_for('delete_task', id=task.id) }}" class="inline"
+      onsubmit="return confirm('Delete this task?');">
+<button type="submit" class="link delete">Delete</button>
+</form>
 </td>
 
 </tr>
 {% endfor %}
 
 </table>
+{% else %}
+<p>No tasks yet. Click <strong>Add Task</strong> to create one.</p>
+{% endif %}
 
 {% endblock %}

@@ -4,13 +4,15 @@
 
 <h2>Edit Task</h2>
 
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
 <form method="POST">
 
 <label>Title</label>
-<input type="text" name="title" value="{{task.title}}" required>
+<input type="text" name="title" value="{{ task.title }}" required>
 
 <label>Description</label>
-<textarea name="description">{{task.description}}</textarea>
+<textarea name="description">{{ task.description or '' }}</textarea>
 
 <button type="submit">Update Task</button>
 
